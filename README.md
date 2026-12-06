@@ -28,6 +28,15 @@ Run `modal run modal_train.py` from this folder with an authenticated Modal CLI.
 
 The seeded run samples up to six fields per official FUNSD training page and four per official test page. It uses rank-8 LoRA on Xiaomi language layers. The original and the reloaded exported weights read exactly the same held-out crops using greedy decoding. The report includes case-sensitive character error rate and exact-match accuracy after whitespace normalization. These numbers measure field transcription. Full-page reading order, box detection, tables, formulas and multilingual OCR require separate benchmarks.
 
+On 200 held-out fields from 50 FUNSD test pages:
+
+| Model | Character error rate | Exact match |
+|---|---:|---:|
+| Xiaomi-OCR-0-Mirage | 5.77% | 64.5% |
+| Ultimate-ocr-v2 | 3.79% | 74.5% |
+
+The teacher agreed with the human annotation on 768 of 894 training fields.
+
 ## Run inference after training
 
 From the downloaded model directory, run `python mirage_ocr.py scan.png --model . --backend transformers --task text --no-mirage` with Torch 2.14.0, torchvision 0.29.0, Transformers 5.22.1 and Pillow installed. For bounding boxes install rapidfuzz, huggingface_hub and cactus-compute 4.2.0, then replace `--no-mirage` with `--json`. Use `--task doc` for full-page parsing.
